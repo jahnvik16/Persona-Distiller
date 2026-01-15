@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Distiller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Persona Distiller</h1>
+            <p>Reveal the professional essence of anyone.</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section id="input-section" class="card">
+                <form id="distill-form">
+                    <div class="form-group">
+                        <label for="name">Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. Elon Musk">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Role / Title</label>
+                        <input type="text" id="role" name="role" placeholder="e.g. CEO">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Context / Description</label>
+                        <textarea id="description" name="description" rows="3" placeholder="e.g. Founder of Tesla and SpaceX"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="links">Profile Links (comma separated)</label>
+                        <input type="text" id="links" name="links" placeholder="e.g. twitter.com/elonmusk, linkedin.com/in/...">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        <span class="btn-text">Distill Persona</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                    <div id="error-message" class="error hidden"></div>
+                </form>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loading-state" class="hidden text-center">
+                <div class="spinner"></div>
+                <p id="loading-text">Harvesting digital footprints...</p>
+            </section>
+
+            <!-- Clarification Section -->
+            <section id="clarification-section" class="card hidden border-warning">
+                <h2>Ambiguous Identity</h2>
+                <p>We found multiple possibilities or need more detail.</p>
+                <div id="clarification-content"></div>
+                <button id="reset-btn" class="btn-secondary">Try Again</button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden">
+                <div class="persona-header card">
+                    <div class="header-content">
+                        <h2 id="persona-summary"></h2>
+                        <div class="confidence-badge">
+                            <span>Confidence</span>
+                            <strong id="global-confidence">0%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Personality Traits</h3>
+                        <div id="traits-list" class="traits-container">
+                            <!-- Traits injected here -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Key Insights</h3>
+                        <div class="insights-container">
+                            <div class="insight-group">
+                                <h4>Communication Style</h4>
+                                <p id="comm-style">Analyzing...</p>
+                            </div>
+                            <div class="insight-group">
+                                <h4>Likes & Interests</h4>
+                                <ul id="likes-list"></ul>
+                            </div>
+                            <div class="insight-group">
+                                <h4>Dislikes & Avoids</h4>
+                                <ul id="dislikes-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <h3>Suggested Follow-up</h3>
+                    <ul id="followup-list" class="simple-list"></ul>
+                </div>
+
+                <button id="new-search-btn" class="btn-secondary mt-20">Distill Another Persona</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
